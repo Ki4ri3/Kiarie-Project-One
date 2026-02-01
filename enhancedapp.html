@@ -1,0 +1,269 @@
+import random
+import time
+import sys
+
+# ---- OPTIONAL SOUND EFFECTS ----
+# If you're on Windows, winsound works automatically.
+# On Mac/Linux, install: pip install playsound
+try:
+    import winsound
+
+    def play_sound_correct():
+        winsound.Beep(900, 200)
+
+    def play_sound_wrong():
+        winsound.Beep(300, 200)
+
+    def play_sound_tick():
+        winsound.Beep(600, 60)
+except:
+    def play_sound_correct():
+        pass
+
+    def play_sound_wrong():
+        pass
+
+    def play_sound_tick():
+        pass
+
+
+# ---- GLOBAL SCOREBOARD ----
+score = 0
+
+
+# ---- KEYPAD DISPLAY ----
+def keypad_input():
+    """Simulates a keypad 0–9 for number input."""
+    print("\nUse the keypad to enter your guess:")
+    print("""
+    ┌─────┬─────┬─────┐
+    │  1  │  2  │  3  │
+    ├─────┼─────┼─────┤
+    │  4  │  5  │  6  │
+    ├─────┼─────┼─────┤
+    │  7  │  8  │  9  │
+    ├─────┴─────┴─────┤
+    │        0         │
+    └──────────────────┘
+    """)
+
+    number = ""
+    while True:
+        digit = input("Press a number (or Enter to submit): ")
+
+        if digit == "":
+            if number == "":
+                print("Enter at least one digit.")
+                continue
+            return int(number)
+
+        if digit.isdigit() and len(digit) == 1:
+            number += digit
+            print("Current number:", number)
+        else:
+            print("Invalid key — press digits only (0–9).")
+
+
+# ---- GAME FUNCTION ----
+def number_guessing_game():
+    global score
+
+    print("\n=========================================")
+    print("   🔢 WELCOME TO THE ULTIMATE GUESSING GAME 🔢")
+    print("=========================================\n")
+    print("I'm thinking of a number between 1 and 99.")
+    print("You have 30 seconds. Good luck!\n")
+
+    secret_number = random.randint(1, 99)
+    attempts = 0
+    start_time = time.time()
+
+    while True:
+        # TIMER CHECK
+        remaining = 30 - int(time.time() - start_time)
+        if remaining <= 0:
+            print("\n⏳ TIME'S UP! You ran out of time.")
+            play_sound_wrong()
+            print(f"The correct number was {secret_number}.")
+            return 0  # No score for timeout
+
+        print(f"⏱  Time remaining: {remaining} seconds")
+        play_sound_tick()
+
+        try:
+            guess = keypad_input()
+            attempts += 1
+
+            if guess < 1 or guess > 99:
+                print("⚠️ Number must be between 1 and 99.\n")
+                continue
+
+            if guess < secret_number:
+                print("📉 Try HIGHER! You’re getting closer.\n")
+                play_sound_wrong()
+
+            elif guess > secret_number:
+                print("📈 Try LOWER! You’re very close.\n")
+                play_sound_wrong()
+
+            else:
+                print(f"\n🎉 CORRECT! The number was {secret_number}.")
+                print(f"🏆 You guessed it in {attempts} attempts!")
+                play_sound_correct()
+
+                points = max(100 - attempts * 5, 10)  # Score formula
+                print(f"⭐ You earned {points} points!\n")
+                return points
+
+        except ValueError:
+            print("Please enter a valid number.\n")
+
+
+# ---- MAIN GAME LOOP ----
+def main():
+    global score
+    while True:
+        points = number_guessing_game()
+        score += points
+        print(f"📊 Current Scoreboard: {score} points\n")
+
+        again = input("Play again? (yes/no): ").lower()
+        if again not in ("yes", "y"):
+            print("\nThanks for playing! Final score:", score)
+            sys.exit()
+
+
+main()
+
+# ---- OPTIONAL SOUND EFFECTS ----
+# If you're on Windows, winsound works automatically.
+# On Mac/Linux, install: pip install playsound
+try:
+    import winsound
+
+    def play_sound_correct():
+        winsound.Beep(900, 200)
+
+    def play_sound_wrong():
+        winsound.Beep(300, 200)
+
+    def play_sound_tick():
+        winsound.Beep(600, 60)
+except:
+    def play_sound_correct():
+        pass
+
+    def play_sound_wrong():
+        pass
+
+    def play_sound_tick():
+        pass
+
+
+# ---- GLOBAL SCOREBOARD ----
+score = 0
+
+
+# ---- KEYPAD DISPLAY ----
+def keypad_input():
+    """Simulates a keypad 0–9 for number input."""
+    print("\nUse the keypad to enter your guess:")
+    print("""
+    ┌─────┬─────┬─────┐
+    │  1  │  2  │  3  │
+    ├─────┼─────┼─────┤
+    │  4  │  5  │  6  │
+    ├─────┼─────┼─────┤
+    │  7  │  8  │  9  │
+    ├─────┴─────┴─────┤
+    │        0         │
+    └──────────────────┘
+    """)
+
+    number = ""
+    while True:
+        digit = input("Press a number (or Enter to submit): ")
+
+        if digit == "":
+            if number == "":
+                print("Enter at least one digit.")
+                continue
+            return int(number)
+
+        if digit.isdigit() and len(digit) == 1:
+            number += digit
+            print("Current number:", number)
+        else:
+            print("Invalid key — press digits only (0–9).")
+
+
+# ---- GAME FUNCTION ----
+def number_guessing_game():
+    global score
+
+    print("\n=========================================")
+    print("   🔢 WELCOME TO THE ULTIMATE GUESSING GAME 🔢")
+    print("=========================================\n")
+    print("I'm thinking of a number between 1 and 99.")
+    print("You have 30 seconds. Good luck!\n")
+
+    secret_number = random.randint(1, 99)
+    attempts = 0
+    start_time = time.time()
+
+    while True:
+        # TIMER CHECK
+        remaining = 30 - int(time.time() - start_time)
+        if remaining <= 0:
+            print("\n⏳ TIME'S UP! You ran out of time.")
+            play_sound_wrong()
+            print(f"The correct number was {secret_number}.")
+            return 0  # No score for timeout
+
+        print(f"⏱  Time remaining: {remaining} seconds")
+        play_sound_tick()
+
+        try:
+            guess = keypad_input()
+            attempts += 1
+
+            if guess < 1 or guess > 99:
+                print("⚠️ Number must be between 1 and 99.\n")
+                continue
+
+            if guess < secret_number:
+                print("📉 Try HIGHER! You’re getting closer.\n")
+                play_sound_wrong()
+
+            elif guess > secret_number:
+                print("📈 Try LOWER! You’re very close.\n")
+                play_sound_wrong()
+
+            else:
+                print(f"\n🎉 CORRECT! The number was {secret_number}.")
+                print(f"🏆 You guessed it in {attempts} attempts!")
+                play_sound_correct()
+
+                points = max(100 - attempts * 5, 10)  # Score formula
+                print(f"⭐ You earned {points} points!\n")
+                return points
+
+        except ValueError:
+            print("Please enter a valid number.\n")
+
+
+# ---- MAIN GAME LOOP ----
+def main():
+    global score
+    while True:
+        points = number_guessing_game()
+        score += points
+        print(f"📊 Current Scoreboard: {score} points\n")
+
+        again = input("Play again? (yes/no): ").lower()
+        if again not in ("yes", "y"):
+            print("\nThanks for playing! Final score:", score)
+            sys.exit()
+
+
+main()
